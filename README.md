@@ -269,7 +269,8 @@ above.
   instead of a status plus an index, two cell types instead of one, a refusal
   in the return type instead of among the outcomes.
 * **Measured before decided.** The checkerboard search looked like an obvious
-  improvement; measured over 20,000 games it saved 1.3 shots and was dropped.
+  improvement; measured over 20,000 games it saved 1.2 shots and was dropped.
+  The program that measured it is in the repository.
 * **The compiler as a reviewer.** Strict warnings on three compilers,
   AddressSanitizer and UndefinedBehaviorSanitizer, and deleted operations where
   a misuse should fail to compile rather than fail at run time.
@@ -342,21 +343,31 @@ players, and **Observer** for the shot exchange.
 ## Measurements
 
 Average number of shots needed to sink the whole fleet, over 20,000 random
-fleets per row:
+fleets; every strategy attacks the same fleets:
 
 | targeting | shots |
 |---|---:|
 | random among unknown cells, no finishing off | 75.0 |
-| `SimpleTargetingStrategy`: random, then finish off a damaged ship | 58.1 |
-| the same, searching on a checkerboard pattern | 56.8 |
+| `SimpleTargetingStrategy`: random, then finish off a damaged ship | 58.2 |
+| the same, searching on a checkerboard pattern | 57.1 |
 
-The checkerboard saves only 1.3 shots, so it did not become a class of its own.
+The checkerboard saves only 1.2 shots, so it did not become a class of its own.
 Four of the ten ships are one cell long and a checkerboard cannot corner them,
 and crossing out the ring around every sunk ship has already removed most of
 what the pattern would have saved.
 
 A full game between two `SimpleTargetingStrategy` players takes 104.6 shots on
 average (50,000 games).
+
+The numbers come from [tools/measure.cpp](tools/measure.cpp), which plays these
+games through the library alone. Every seed is fixed, so a run repeats exactly;
+the last digit may differ between compilers, because the standard does not fix
+how `std::uniform_int_distribution` maps random numbers onto a range. The table
+above is from MSVC. To reproduce it, build in Release:
+
+    cmake -B build -DCMAKE_BUILD_TYPE=Release
+    cmake --build build --config Release
+    ./build/tools/seabattle_measure        (MSVC: build/tools/Release/seabattle_measure)
 
 ---
 
@@ -366,6 +377,7 @@ average (50,000 games).
     app/console/           the console application - the only place with cout and cin
     docs/                  the architecture diagram and screenshots
     tests/                 six test programs - see "Testing" below
+    tools/                 the measurement program - see "Measurements" above
 
 ---
 

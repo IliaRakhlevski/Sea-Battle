@@ -19,7 +19,7 @@
  *
  * - Not one line of output happens here. Everything the outside world learns
  *   arrives through observers, and with none attached a game runs silently -
- *   which is what makes it possible to play twenty thousand of them in a test
+ *   which is what makes it possible to play twenty thousand of them in a row
  *   and measure how good a strategy is.
  *
  * - The observers get NOTIFICATIONS, not requests: an event travels one way
